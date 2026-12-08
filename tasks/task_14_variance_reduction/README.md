@@ -13,4 +13,4 @@ The examples cover all methods for completeness, however if you only have time t
 - Weight windows can be generated iteratively (per-run or per-batch) using the Magic method.
 - FW-CADIS (Forward-Weighted Consistent Adjoint Driven Importance Sampling) automates weight window generation using an adjoint flux calculation.
 - FW-CADIS weight windows can be global (uniform statistics everywhere) or local (optimised for specific target tallies).
-- FW-CADIS can also make photon weight windows, for example for gamma doses behind a lead shield.
+- FW-CADIS can also make photon weight windows, globally for the gamma dose all around a cask of activated components, or locally for the dose to an operator in front of a hot cell.

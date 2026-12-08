@@ -100,7 +100,7 @@ rr_model.settings.weight_window_generators = openmc.WeightWindowGenerator(
 - Use a few broad photon groups. With many fine groups some groups have almost no flux in air, which gives them huge adjoint sources and worse windows.
 - Weight windows are only applied at collisions and surface crossings. Photons that cross a thick lead wall without colliding are never split, so split thick high-Z shields into layers about one mean free path thick.
 
-See `tasks/task_14_variance_reduction/7_`.
+See `tasks/task_14_variance_reduction/7_` (global, around a cask) and `/8_` (local, an operator in front of a hot cell).
 
 ## Survival biasing — the quick-and-dirty baseline
 
@@ -152,4 +152,5 @@ A well-formed set of windows shows smooth gradients from source toward the tally
 4. Iterative WW (per-batch)
 5. FW-CADIS — the full pattern shown above
 6. Local FW-CADIS targeting a detector tally
-7. Photon FW-CADIS for a gamma source behind a lead shield
+7. Global photon FW-CADIS for the gamma dose around a cask of activated components
+8. Local photon FW-CADIS for the gamma dose to an operator in front of a hot cell
