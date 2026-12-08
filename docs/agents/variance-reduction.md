@@ -79,6 +79,29 @@ rr_model.settings.weight_window_generators = openmc.WeightWindowGenerator(
 
 The random-ray adjoint pass is typically 10–100× cheaper than a single CE batch, so the overhead is tiny versus the huge convergence speedup on the actual tally.
 
+### Photon weight windows
+
+FW-CADIS also makes photon weight windows (needs OpenMC with photon adjoint random ray, openmc-dev/openmc#4263, December 2026). The workflow is the same; the differences are:
+
+```python
+photon_groups = [1.0e3, 1.0e5, 5.0e5, 1.34e6]  # eV, top edge just above the highest source line
+rr_model.convert_to_multigroup(method='stochastic_slab', groups=photon_groups, nparticles=20000)
+rr_model.convert_to_random_ray()   # particle type comes from the photon source
+rr_model.settings.weight_window_generators = openmc.WeightWindowGenerator(
+    method='fw_cadis',
+    mesh=mesh,
+    particle_type='photon',
+    energy_bounds=photon_groups,   # one set of windows per photon group
+    targets=openmc.Tallies([detector_tally]),
+)
+```
+
+- The source energy must be `openmc.stats.Discrete` (gamma lines) for random ray, and the CE settings need `photon_transport = True`.
+- Use a few broad photon groups. With many fine groups some groups have almost no flux in air, which gives them huge adjoint sources and worse windows.
+- Weight windows are only applied at collisions and surface crossings. Photons that cross a thick lead wall without colliding are never split, so split thick high-Z shields into layers about one mean free path thick.
+
+See `tasks/task_14_variance_reduction/7_` (global, around a cask) and `/8_` (local, an operator in front of a hot cell).
+
 ## Survival biasing — the quick-and-dirty baseline
 
 One-liner, no mesh needed, crude but free:
@@ -128,3 +151,6 @@ A well-formed set of windows shows smooth gradients from source toward the tally
 3. Iterative WW (per-run)
 4. Iterative WW (per-batch)
 5. FW-CADIS — the full pattern shown above
+6. Local FW-CADIS targeting a detector tally
+7. Global photon FW-CADIS for the gamma dose around a cask of activated components
+8. Local photon FW-CADIS for the gamma dose to an operator in front of a hot cell
