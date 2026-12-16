@@ -12,7 +12,7 @@ jupyter-book
 openmc_source_plotter
 openmc_depletion_plotter
 openmc_data_downloader
-openmc_data
+openmc_data>=4.0.0
 dagmc_geometry_slice_plotter
 cad_to_dagmc>=0.11.1
 openmc-plasma-source
