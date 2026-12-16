@@ -57,7 +57,7 @@ openmc.stats.Discrete([14.06e6], [1.0])
 
 # Watt fission spectrum — rarely relevant for fusion
 # Maxwellian at DT plasma temperature (approximate)
-openmc.stats.Muir(e0=14.08e6, m_rat=5.0, kt=20_000.0)   # kT in eV, m_rat = DT mass ratio
+openmc.stats.muir(e0=14.08e6, m_rat=5.0, kt=20_000.0)   # kT in eV, m_rat = DT mass ratio
 
 # Tabulated arbitrary spectrum
 openmc.stats.Tabular(x=energies, p=probs, interpolation='histogram')
@@ -73,37 +73,27 @@ openmc.stats.Monodirectional((1, 0, 0))               # parallel beam (e.g. for 
 openmc.stats.PolarAzimuthal(...)                      # explicit mu, phi
 ```
 
-## Plasma-shaped sources — `openmc-plasma-source`
+## Tokamak source
 
-For realistic tokamak / spherical-tokamak plasma emission (Shafranov shift, temperature/density profiles, H/L mode pedestal):
+[The tokamak notebook](../../tasks/task_04_make_sources/4_tokamak_source.ipynb) uses OpenMC's native `TokamakSource`. Specify the radii and Shafranov shift in cm and supply a relative emission density from the magnetic axis (`r_over_a=0`) to the edge (`r_over_a=1`). OpenMC handles the volume weighting.
 
 ```python
-from openmc_plasma_source import tokamak_source
+import numpy as np
 
-# Lengths (major/minor/pedestal radius, shafranov factor) are in cm, ion temperatures in eV, densities in m-3.
-# The values below are from task_04/3 and represent an ITER-like plasma.
-my_sources = tokamak_source(
-    elongation=1.557,
-    triangularity=0.270,
+r_over_a = np.linspace(0, 1, 21)
+settings.source = openmc.TokamakSource(
     major_radius=906,
     minor_radius=292.258,
-    pedestal_radius=0.8 * 292.258,
-    ion_density_centre=1.09e20, ion_density_pedestal=1.09e20, ion_density_separatrix=3e19,
-    ion_density_peaking_factor=1,
-    ion_temperature_centre=45.9e3, ion_temperature_pedestal=6.09e3, ion_temperature_separatrix=0.1e3,
-    ion_temperature_peaking_factor=8.06, ion_temperature_beta=6,
-    shafranov_factor=44.789,
-    mode='H',
-    mesh_resolution=(100, 100),         # mesh bins in (r, z)
-    start_angle=0, rotation_angle=2*3.14159,  # toroidal start angle and extent in radians
+    elongation=1.557,
+    triangularity=0.270,
+    shafranov_shift=44.789,
+    r_over_a=r_over_a,
+    emission_density=(1 - r_over_a**2)**2,
+    energy=openmc.stats.muir(e0=14.08e6, m_rat=5.0, kt=20_000),
 )
-
-settings.source = my_sources.source     # an openmc.MeshSource — OpenMC handles this natively
 ```
 
-Returns a `TokamakSource` dataclass with `.source` (an `openmc.MeshSource` backed by a `CylindricalMesh`), `.plasma_volume` (m³) and `.fusion_power` (MW); assign `.source` to `settings.source`, passing the `TokamakSource` itself raises a `TypeError`. Each mesh voxel carries a strength proportional to the local neutron emission.
-
-Other useful helpers in the same package: `tokamak_source`, `spherical_tokamak_source`, `fusion_ring_source`, `fusion_point_source`.
+The example above uses one spectrum throughout the plasma. To vary the spectrum with temperature, pass a list of energy distributions with one entry per radial grid point, as in the notebook.
 
 ## Inspecting / plotting sources
 
@@ -135,4 +125,4 @@ neutron_src.strength = 0.7; photon_src.strength = 0.3   # explicit
 
 ## Canonical notebooks
 
-`tasks/task_04_make_sources/` — point, ring, plasma, gamma, mesh-based, and structured mesh sources, each with source-plotter visualisation.
+`tasks/task_04_make_sources/` — point, ring, tokamak, gamma, mesh-based, and structured mesh sources, each with source-plotter visualisation.
