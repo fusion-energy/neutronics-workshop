@@ -75,7 +75,7 @@ openmc.stats.PolarAzimuthal(...)                      # explicit mu, phi
 
 ## Tokamak source
 
-[The tokamak notebook](../../tasks/task_04_make_sources/4_tokamak_source.ipynb) uses OpenMC's native `TokamakSource`. Specify the radii and Shafranov shift in cm and supply a relative emission density from the magnetic axis (`r_over_a=0`) to the edge (`r_over_a=1`). OpenMC handles the volume weighting.
+[The tokamak notebook](../../tasks/task_04_make_sources/3_tokamak_source.ipynb) uses OpenMC's native `TokamakSource`. Specify the radii and Shafranov shift in cm and supply a relative emission density from the magnetic axis (`r_over_a=0`) to the edge (`r_over_a=1`). OpenMC handles the volume weighting.
 
 ```python
 import numpy as np

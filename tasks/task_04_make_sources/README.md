@@ -4,7 +4,7 @@ Please allow 20 minutes for this task.
 
 Expected outputs from this task are also in the [presentation](https://slides.com/neutronics_workshop/neutronics_workshop/#/5).
 
-In this task you will create point and ring sources, follow neutron tracks through a geometry and plot a [tokamak source](4_tokamak_source.ipynb) with OpenMC. You will also explore gamma sources and distribute particles over structured and unstructured meshes.
+In this task you will create point and ring sources, plot a [tokamak source](3_tokamak_source.ipynb) and follow neutron tracks through a geometry with OpenMC. You will also explore gamma sources and distribute particles over structured and unstructured meshes.
 
 **Learning Outcomes**
 

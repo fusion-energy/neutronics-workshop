@@ -41,8 +41,8 @@ parts:
     - file: tasks/task_04_make_sources/README
     - file: tasks/task_04_make_sources/1_point_source_plots
     - file: tasks/task_04_make_sources/2_ring_source
-    - file: tasks/task_04_make_sources/3_neutron_tracks
-    - file: tasks/task_04_make_sources/4_tokamak_source
+    - file: tasks/task_04_make_sources/3_tokamak_source
+    - file: tasks/task_04_make_sources/4_neutron_tracks
     - file: tasks/task_04_make_sources/5_gamma_source_example
     - file: tasks/task_04_make_sources/6_unstructured_mesh_spatial_source
     - file: tasks/task_04_make_sources/7_structured_mesh_source
