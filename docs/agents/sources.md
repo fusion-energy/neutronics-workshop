@@ -95,6 +95,20 @@ settings.source = openmc.TokamakSource(
 
 The example above uses one spectrum throughout the plasma. To vary the spectrum with temperature, pass a list of energy distributions with one entry per radial grid point, as in the notebook.
 
+## Stellarator source
+
+[The stellarator notebook](../../tasks/task_04_make_sources/4_stellarator_source.ipynb) uses `openmc.StellaratorSource.from_vmec` with a VMEC output file and `openmc.StellaratorSource.from_desc` with a DESC equilibrium. Both readers convert lengths to cm. Pass a callable for the relative emission density so that OpenMC evaluates it on the equilibrium's radial grid. Here `rho` is the square root of the normalised toroidal flux.
+
+```python
+settings.source = openmc.StellaratorSource.from_vmec(
+    "equilibria/wout_li383_low_res_reference.nc",
+    emission_density=lambda rho: (1 - rho**2)**2,
+    energy=openmc.stats.muir(e0=14.08e6, m_rat=5.0, kt=20_000),
+)
+```
+
+Reading a DESC equilibrium directly requires `desc-opt`. The [bundled W7-X geometry](../../tasks/task_04_make_sources/equilibria/README.md) lets the notebook run without that optional dependency.
+
 ## Inspecting / plotting sources
 
 ```python
@@ -125,4 +139,4 @@ neutron_src.strength = 0.7; photon_src.strength = 0.3   # explicit
 
 ## Canonical notebooks
 
-`tasks/task_04_make_sources/` — point, ring, tokamak, gamma, mesh-based, and structured mesh sources, each with source-plotter visualisation.
+`tasks/task_04_make_sources/` — point, ring, tokamak, stellarator, gamma and mesh sources, with plots of the sampled particles.
