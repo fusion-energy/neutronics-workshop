@@ -82,8 +82,7 @@ def download_chain(destination: Path):
     subprocess.run(
         [
             executable,
-            "-l", "endf",
-            "-r", "b8.0",
+            "endf-b8.0",
             "-b", "SFR",
             "-d", str(destination),
             "-f", "chain-endf-b8.0.xml",

@@ -13,7 +13,7 @@ pip install --extra-index-url https://shimwell.github.io/wheels \
     cad_to_dagmc \
     paramak \
     cadquery \
-    openmc_data \
+    "openmc_data>=4.0.0" \
     openmc_data_downloader \
     openmc-plasma-source \
     openmc_source_plotter \
@@ -66,16 +66,16 @@ openmc.config['cross_sections'] = '~/nuclear_data/cross_sections.xml'
 Provides **scripted downloads** for both cross sections and chain files, with branching-ratio options:
 
 ```bash
-pip install openmc_data
+pip install "openmc_data>=4.0.0"
 
 # depletion chain (ENDF/B-VIII.0 with SFR branching ratios) — required for depletion
-download_chain -l endf -r b8.0 -b SFR -d ~/nuclear_data -f chain-endf-b8.0.xml
+download_chain endf-b8.0 -b SFR -d ~/nuclear_data -f chain-endf-b8.0.xml
 
 # full NNDC library (neutron transport data)
-download_nndc -d ~/nuclear_data -r b8.0
+download_library endf-b8.0 -d ~/nuclear_data
 ```
 
-Available helpers vary by `openmc_data` version; `download_chain` and `download_endf_chain` are the two used by this workshop (see `postBuild` and the depletion notebooks). For the current full list, run `pip show -f openmc_data | grep bin/` or check the upstream repo.
+The workshop uses `openmc_data` 4.0.0 or later. Run `download_chain --help` for the available libraries and branching ratios.
 
 ### Option C — `openmc_data_downloader` (incremental / selective)
 
