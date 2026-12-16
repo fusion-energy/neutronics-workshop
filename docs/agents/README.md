@@ -8,7 +8,7 @@ Focused reference files for coding agents working on fusion neutronics with this
 | [materials.md](materials.md) | `openmc.Material` — isotopes, elements, enrichment, mixing, `neutronics_material_maker` |
 | [csg-geometry.md](csg-geometry.md) | CSG surfaces, regions, cells, boundary types; sphere-in-sphere fusion blanket pattern |
 | [cad-geometry.md](cad-geometry.md) | `cadquery`, `paramak`, `cad_to_dagmc`, `DAGMCUniverse` |
-| [sources.md](sources.md) | `IndependentSource`, DT point / ring / plasma, `openmc.TokamakSource`, source plotting |
+| [sources.md](sources.md) | `IndependentSource`, DT point / ring / plasma, `openmc.TokamakSource`, `openmc.StellaratorSource`, source plotting |
 | [tallies.md](tallies.md) | Cell / mesh / spectrum / surface tallies, `apply_tally_results=True`, per-nuclide, reshaping |
 | [depletion-and-activation.md](depletion-and-activation.md) | `Material.deplete()`, `IndependentOperator`, pulse schedules, `get_microxs_and_flux`, results extraction |
 | [dose.md](dose.md) | ICRP dose coefficients, surface / cell / mesh dose tallies |
