@@ -44,7 +44,7 @@ All live under `docs/agents/`. Read the ones relevant to the task at hand; do no
 | [`materials.md`](docs/agents/materials.md) | Building `openmc.Material` — isotopes, elements, enrichment, mixing, `neutronics_material_maker` |
 | [`csg-geometry.md`](docs/agents/csg-geometry.md) | Building CSG geometry — surfaces, regions, cells, boundary types |
 | [`cad-geometry.md`](docs/agents/cad-geometry.md) | CAD geometry via `cadquery` and `paramak`; converting to DAGMC with `cad_to_dagmc`; using `DAGMCUniverse` in OpenMC |
-| [`sources.md`](docs/agents/sources.md) | `IndependentSource`, point/ring/mesh sources, plasma sources via `openmc-plasma-source`, plotting with `openmc_source_plotter` |
+| [`sources.md`](docs/agents/sources.md) | `IndependentSource`, point/ring/mesh sources, `TokamakSource`, `StellaratorSource`, plotting with `openmc_source_plotter` |
 | [`tallies.md`](docs/agents/tallies.md) | Cell / mesh / spectrum / surface tallies, filters, `get_pandas_dataframe`, `model.run(apply_tally_results=True)` |
 | [`depletion-and-activation.md`](docs/agents/depletion-and-activation.md) | `openmc.deplete.CoupledOperator`, `IndependentOperator`, `Material.deplete()`, pulse schedules, activity / decay heat |
 | [`dose.md`](docs/agents/dose.md) | `openmc.data.dose_coefficients`, `EnergyFunctionFilter`, surface / mesh dose tallies |
