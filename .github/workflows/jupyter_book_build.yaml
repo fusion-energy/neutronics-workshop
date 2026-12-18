@@ -15,16 +15,16 @@ on:
 permissions:
   contents: write
 
-# This job installs dependencies, builds the book, and pushes it to `gh-pages`
+# build-book executes the notebooks, builds the book and uploads the HTML as an
+# artifact. deploy-book then publishes that artifact to GitHub Pages. They are
+# separate jobs so that the artifact is fully registered before the deploy looks
+# it up, and so that a failed deploy can be re-run on its own in seconds instead
+# of repeating the hours long notebook execution.
 jobs:
-  deploy-book:
+  build-book:
     runs-on: ubuntu-24.04
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: read
     env:
       DISPLAY: :99  
     steps:
@@ -93,17 +93,34 @@ jobs:
       #     # force_orphan: true
       #     keep_files: false
 
-      # Upload the book's HTML as an artifact
+      # Upload the book's HTML as an artifact. It is kept for 7 days (the
+      # action's default is 1) so a failed deploy can be re-run without
+      # rebuilding the book.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "_build/html"
           name: github-pages
+          retention-days: 7
 
-      # Deploy the book's HTML to GitHub Pages.
-      # Releases deploy as well as pushes to main, otherwise a release spends
-      # hours executing every notebook and then skips the deployment.
+  # Deploy the book's HTML to GitHub Pages.
+  # Releases deploy as well as pushes to main, otherwise a release spends hours
+  # executing every notebook and then skips the deployment. Manual runs on main
+  # deploy too, so the site can be rebuilt without pushing a commit.
+  deploy-book:
+    needs: build-book
+    if: >-
+      github.event_name == 'release' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
-        if: github.event_name == 'release' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         id: deployment
         uses: actions/deploy-pages@v4
