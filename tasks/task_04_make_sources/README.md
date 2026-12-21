@@ -7,6 +7,7 @@ Expected outputs from this task are also in the [presentation](https://slides.co
 In this task you will create point and ring sources, compare a [tokamak source](3_tokamak_source.ipynb) with two [stellarator sources](4_stellarator_source.ipynb) and follow neutron tracks through a geometry with OpenMC. You will also explore gamma sources and distribute particles over structured and unstructured meshes.
 
 The stellarator notebook needs internet access to download the NCSX and W7-X equilibria from the VMEC++ and DESC repositories on GitHub.
+The W7-X example requires `desc-opt`. On Windows, use [WSL2](../../docs/install_pip.md#install-with-pip-on-windows-wsl2) to run the full notebook.
 
 **Learning Outcomes**
 

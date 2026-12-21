@@ -123,8 +123,11 @@ with no Linux layer involved. If you would rather run the Linux version of the w
 inside Windows then see *Install with pip on Windows (WSL2)* below.
 
 We recommend [Python 3.12](https://www.python.org/downloads/windows/), the version tested
-by the workshop on Windows. The Windows requirements select DESC 0.15.0 for the
-stellarator notebook. Make sure you tick *Add Python to PATH* in the installer.
+by the workshop on Windows. Make sure you tick *Add Python to PATH* in the installer.
+
+The native Windows installation skips `desc-opt` because
+[DESC does not support native Windows](https://desc-docs.readthedocs.io/en/stable/installation.html).
+To run the W7-X example in the stellarator notebook, follow the WSL2 instructions below.
 
 Unlike Linux, pip and venv come bundled with Python 3 on Windows, so no additional packages are needed.
 
