@@ -16,6 +16,9 @@ openmc_data>=4.0.0
 dagmc_geometry_slice_plotter
 cad_to_dagmc>=0.11.1
 openmc-plasma-source
+# Newer DESC releases depend on jax-finufft, which lacks Windows wheels.
+desc-opt==0.15.0 ; sys_platform == "win32"
+desc-opt ; sys_platform != "win32"
 openmc_regular_mesh_plotter
 neutronics_material_maker[density]
 dagmc_h5m_file_inspector>=0.8.0

@@ -25,6 +25,7 @@ PACKAGES = [
     "openmc_data_downloader",
     "openmc_regular_mesh_plotter",
     "openmc_plasma_source",
+    "desc",
     "cad_to_dagmc",
     "dagmc_h5m_file_inspector",
     "dagmc_geometry_slice_plotter",

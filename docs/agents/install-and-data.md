@@ -16,6 +16,7 @@ pip install --extra-index-url https://shimwell.github.io/wheels \
     "openmc_data>=4.0.0" \
     openmc_data_downloader \
     openmc-plasma-source \
+    desc-opt \
     openmc_source_plotter \
     openmc_depletion_plotter \
     openmc_regular_mesh_plotter \

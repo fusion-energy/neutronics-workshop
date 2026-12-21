@@ -122,9 +122,9 @@ This installation option supports 64-bit Windows and runs everything directly in
 with no Linux layer involved. If you would rather run the Linux version of the workshop
 inside Windows then see *Install with pip on Windows (WSL2)* below.
 
-You will need Python 3 installed. The easiest way to get an up to date version is from the
-[python.org downloads page](https://www.python.org/downloads/windows/) or the Microsoft
-Store. Make sure you tick *Add Python to PATH* in the installer.
+We recommend [Python 3.12](https://www.python.org/downloads/windows/), the version tested
+by the workshop on Windows. The Windows requirements select DESC 0.15.0 for the
+stellarator notebook. Make sure you tick *Add Python to PATH* in the installer.
 
 Unlike Linux, pip and venv come bundled with Python 3 on Windows, so no additional packages are needed.
 
@@ -137,7 +137,7 @@ cd neutronics-workshop
 
 You should then be able to make a virtual environment.
 ```powershell
-py -3 -m venv .neutronicsworkshop
+py -3.12 -m venv .neutronicsworkshop
 ```
 
 Activate the virtual environment. The remaining commands assume PowerShell.

@@ -97,17 +97,26 @@ The example above uses one spectrum throughout the plasma. To vary the spectrum 
 
 ## Stellarator source
 
-[The stellarator notebook](../../tasks/task_04_make_sources/4_stellarator_source.ipynb) uses `openmc.StellaratorSource.from_vmec` with a VMEC output file and `openmc.StellaratorSource.from_desc` with a DESC equilibrium. Both readers convert lengths to cm. Pass a callable for the relative emission density so that OpenMC evaluates it on the equilibrium's radial grid. Here `rho` is the square root of the normalised toroidal flux.
+[The stellarator notebook](../../tasks/task_04_make_sources/4_stellarator_source.ipynb) downloads the NCSX and W7-X equilibria from specific GitHub commits. Pass the downloaded paths to `openmc.StellaratorSource.from_vmec` and `openmc.StellaratorSource.from_desc`. Both readers convert lengths to cm. Pass one relative emission density per flux surface. The NCSX file has 16 surfaces evenly spaced in normalised toroidal flux, and `rho` is the square root of that flux.
 
 ```python
+from urllib.request import urlretrieve
+
+vmec_file, _ = urlretrieve(
+    "https://raw.githubusercontent.com/proximafusion/vmecpp/"
+    "c5b2a806acab91fb6a2e4ddc6f09c0eeccd4663c/"
+    "src/vmecpp/cpp/vmecpp/test_data/wout_li383_low_res_reference.nc"
+)
+rho_ncsx = np.sqrt(np.linspace(0, 1, 16))
+ncsx_emission = (1 - rho_ncsx**2)**2
 settings.source = openmc.StellaratorSource.from_vmec(
-    "equilibria/wout_li383_low_res_reference.nc",
-    emission_density=lambda rho: (1 - rho**2)**2,
+    vmec_file,
+    emission_density=ncsx_emission,
     energy=openmc.stats.muir(e0=14.08e6, m_rat=5.0, kt=20_000),
 )
 ```
 
-Reading a DESC equilibrium directly requires `desc-opt`. The [bundled W7-X geometry](../../tasks/task_04_make_sources/equilibria/README.md) lets the notebook run without that optional dependency.
+OpenMC uses `desc-opt` to read the [W7-X HDF5 file](https://github.com/PlasmaControl/DESC/blob/1bbb4c1986feb82698bb2535cc09f2900cb3ccb5/desc/examples/W7-X_output.h5). For DESC, use `n_rho` points evenly spaced in `rho`.
 
 ## Inspecting / plotting sources
 
