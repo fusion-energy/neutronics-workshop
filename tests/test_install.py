@@ -9,6 +9,7 @@ there, but the CSG based parts of OpenMC still work.
 
 import importlib
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,7 @@ PACKAGES = [
     "openmc_data_downloader",
     "openmc_regular_mesh_plotter",
     "openmc_plasma_source",
+    "desc",
     "cad_to_dagmc",
     "dagmc_h5m_file_inspector",
     "dagmc_geometry_slice_plotter",
@@ -48,6 +50,9 @@ def find_cross_sections():
 @pytest.mark.parametrize("package", PACKAGES)
 def test_package_imports(package):
     """Checks each of the packages used by the tasks can be imported"""
+
+    if package == "desc" and sys.platform == "win32":
+        pytest.skip("DESC does not support native Windows")
 
     importlib.import_module(package)
 
