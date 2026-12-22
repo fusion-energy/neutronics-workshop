@@ -104,6 +104,7 @@ parts:
     - file: tasks/task_12_detectors_examples/1_time_filter_tally
     - file: tasks/task_12_detectors_examples/2_time_filter_tally_with_reflective_sphere
     - file: tasks/task_12_detectors_examples/3_time_and_energy_filter_tally
+    - file: tasks/task_12_detectors_examples/4_gamma_detector_pulse_height
   - caption: Volume Calculations
     chapters:
       - file: tasks/task_13_volume_calculations/README

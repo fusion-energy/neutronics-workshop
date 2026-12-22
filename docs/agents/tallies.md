@@ -133,13 +133,32 @@ The tally result is in **pSv·cm²** (dose per source particle, integrated over 
 
 ## Normalising to a real source rate
 
-Tally means are "per source particle". To get absolute units, multiply by the source rate (n/s) — for a 500 MW DT plasma, that's ~1.775e20 n/s. For DT:
+Tally means are "per source particle" when source strengths are left at the default of 1. In fixed source mode OpenMC multiplies results by the total source strength, so if `source.strength` is set to a real rate (e.g. photons/s) the results are already per second and should not be multiplied again. Otherwise, to get absolute units, multiply by the source rate (n/s) — for a 500 MW DT plasma, that's ~1.775e20 n/s. For DT:
 
 ```python
 DT_NEUTRONS_PER_MW = 3.55e17       # n/s per MW of fusion
 source_rate = fusion_power_MW * DT_NEUTRONS_PER_MW
 absolute = tally.mean * source_rate
 ```
+
+## Pulse height tallies — gamma detector spectra
+
+The `pulse-height` score sums the energy deposited in a cell by each photon history (including its progeny) and adds one count to the `EnergyFilter` bin of that total. This is the spectrum a gamma detector such as NaI or HPGe records.
+
+```python
+my_settings.photon_transport = True                 # required, fatal error otherwise
+energy_bins = np.linspace(0, 800e3, 801)
+energy_bins[0] = 1.0                                # start just above zero: histories depositing 0 eV land in the first bin otherwise
+pht = openmc.Tally(name='pulse_height')
+pht.filters = [openmc.CellFilter(crystal_cell), openmc.EnergyFilter(energy_bins)]
+pht.scores  = ['pulse-height']
+```
+
+- Only `CellFilter` and `EnergyFilter` are allowed; continuous-energy mode only.
+- Values are counts (probability per source particle, times total source strength), not eV, despite the user guide wording.
+- Particle weight is ignored, so do not combine with weight windows, survival biasing or biased sources.
+- Only photon energy loss is counted. Coupled neutron→photon runs undercount before OpenMC 0.16.0 (fixed in openmc#3937).
+- Detector resolution is not modelled; apply Gaussian broadening after the run.
 
 ## Useful fusion-specific tally helpers
 
@@ -154,3 +173,4 @@ absolute = tally.mean * source_rate
 - Spectrum: `tasks/task_07_CSG_cell_tally_spectra/`
 - Mesh: `tasks/task_08_CSG_mesh_tally/`, `tasks/task_18_CAD_mesh_fast_flux/`
 - Neutron wall loading: `tasks/task_19_CAD_neutron_wall_loading/`
+- Detectors (time filters, pulse height): `tasks/task_12_detectors_examples/`
