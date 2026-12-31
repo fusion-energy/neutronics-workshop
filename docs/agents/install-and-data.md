@@ -20,7 +20,7 @@ pip install --extra-index-url https://shimwell.github.io/wheels \
     openmc_source_plotter \
     openmc_depletion_plotter \
     openmc_regular_mesh_plotter \
-    "neutronics_material_maker[density]"
+    "neutronics_material_maker>=2.0.0"
 ```
 
 The full list lives in `requirements.txt` at the repo root. The `--extra-index-url` must be kept — without it, pip will either install a CPU-only OpenMC without DAGMC, or fail to resolve `openmc` at all on some platforms.

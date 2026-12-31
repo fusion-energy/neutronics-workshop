@@ -63,14 +63,15 @@ Leaving `volume` unset silently produces zero or wrong atom counts. Only mark ma
 
 ## `neutronics_material_maker` — curated fusion materials
 
-Pre-canned recipes for common fusion materials (Eurofer, SS316L, Be12Ti, breeder ceramics, PbLi at various enrichments) with density functions of temperature/pressure:
+Pre-canned recipes for common fusion materials (Eurofer, SS316L, Be12Ti, breeder ceramics, PbLi at various enrichments) with density functions of temperature/pressure. The fusion materials are in the `nmm` library, and the PNNL-15870 compendium in the `pnnl` library:
 
 ```python
 from neutronics_material_maker import Material
 
-eurofer = Material.from_library(name='eurofer').openmc_material
+eurofer = Material.from_library(name='eurofer', library='nmm').openmc_material
 pbli = Material.from_library(
-    name='lithium-lead',
+    name='Pb-17Li',
+    library='nmm',
     enrichment=60.0,                 # Li6 at%
     temperature=600,                 # K
 ).openmc_material
