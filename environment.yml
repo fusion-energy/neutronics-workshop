@@ -24,5 +24,5 @@ dependencies:
     - cad_to_dagmc
     - openmc-plasma-source
     - desc-opt ; sys_platform != "win32"
-    - neutronics_material_maker[density]
+    - neutronics_material_maker>=2.0.0
     - git+https://github.com/shimwell/pydagmc@packaging-update
