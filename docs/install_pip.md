@@ -125,10 +125,6 @@ inside Windows then see *Install with pip on Windows (WSL2)* below.
 We recommend [Python 3.12](https://www.python.org/downloads/windows/), the version tested
 by the workshop on Windows. Make sure you tick *Add Python to PATH* in the installer.
 
-The native Windows installation skips `desc-opt` because
-[DESC does not support native Windows](https://desc-docs.readthedocs.io/en/stable/installation.html).
-To run the W7-X example in the stellarator notebook, follow the WSL2 instructions below.
-
 Unlike Linux, pip and venv come bundled with Python 3 on Windows, so no additional packages are needed.
 
 Then proceed with cloning or [download](https://github.com/fusion-energy/neutronics-workshop/archive/refs/heads/main.zip) the repository. Git for Windows can be installed from [git-scm.com](https://git-scm.com/download/win).

@@ -22,7 +22,6 @@ dependencies:
     - openmc_data>=4.0.0
     - dagmc_geometry_slice_plotter
     - cad_to_dagmc
-    - openmc-plasma-source
-    - desc-opt ; sys_platform != "win32"
+    - openmc-plasma-source>=0.12.0
     - neutronics_material_maker>=2.0.0
     - git+https://github.com/shimwell/pydagmc@packaging-update

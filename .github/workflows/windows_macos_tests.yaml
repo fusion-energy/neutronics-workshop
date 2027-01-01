@@ -57,6 +57,10 @@ jobs:
       - name: Run the install tests
         run: pytest tests/test_install.py -v
 
+      # The other notebooks of this task are left out as one of them needs DAGMC
+      - name: Run the tokamak and stellarator source notebooks
+        run: pytest tests/test_task_4.py -k "3_tokamak_source or 4_stellarator_source" -v
+
       # These tasks use CSG geometry and matplotlib so they don't need DAGMC or
       # a display. The remaining tasks either need DAGMC, which is not in the
       # Windows and Mac OS wheels, or pyvista which needs a display.

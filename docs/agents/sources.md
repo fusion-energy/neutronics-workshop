@@ -75,48 +75,69 @@ openmc.stats.PolarAzimuthal(...)                      # explicit mu, phi
 
 ## Tokamak source
 
-[The tokamak notebook](../../tasks/task_04_make_sources/3_tokamak_source.ipynb) uses OpenMC's native `TokamakSource`. Specify the radii and Shafranov shift in cm and supply a relative emission density from the magnetic axis (`r_over_a=0`) to the edge (`r_over_a=1`). OpenMC handles the volume weighting.
+[The tokamak notebook](../../tasks/task_04_make_sources/3_tokamak_source.ipynb) uses `tokamak_source` from [`openmc-plasma-source`](https://github.com/fusion-energy/openmc-plasma-source). Give the shape in cm, the ion density in m<sup>-3</sup> and the ion temperature in eV. It returns an `openmc.TokamakSource` that has the emission and the neutron energies (D-T, D-D and T-T) at each radius, with the plasma volume and the fusion power.
 
 ```python
-import numpy as np
+from openmc_plasma_source import tokamak_source
 
-r_over_a = np.linspace(0, 1, 21)
-settings.source = openmc.TokamakSource(
+result = tokamak_source(
     major_radius=906,
     minor_radius=292.258,
     elongation=1.557,
     triangularity=0.270,
-    shafranov_shift=44.789,
-    r_over_a=r_over_a,
-    emission_density=(1 - r_over_a**2)**2,
-    energy=openmc.stats.muir(e0=14.08e6, m_rat=5.0, kt=20_000),
+    shafranov_factor=44.789,
+    pedestal_radius=0.8 * 292.258,
+    mode="H",
+    fuel={"D": 0.5, "T": 0.5},
+    ion_density_centre=1.09e20,
+    ion_density_peaking_factor=1,
+    ion_density_pedestal=1.09e20,
+    ion_density_separatrix=3e19,
+    ion_temperature_centre=45.9e3,
+    ion_temperature_peaking_factor=8.06,
+    ion_temperature_beta=6,
+    ion_temperature_pedestal=6.09e3,
+    ion_temperature_separatrix=0.1e3,
 )
+settings.source = result.source
+print(result.plasma_volume, result.fusion_power)  # m3, MW
 ```
 
-The example above uses one spectrum throughout the plasma. To vary the spectrum with temperature, pass a list of energy distributions with one entry per radial grid point, as in the notebook.
+The strength of the source is the number of neutrons per second. OpenMC multiplies its tallies by it, so they are rates instead of values per source neutron. Set `result.source.strength = 1` for those.
+
+The package supplies what `openmc.TokamakSource` has to be given: the emission at each radius from the density, temperature and fuel, the D-T, D-D and T-T neutrons with their share at each radius, and peaks with their lopsided shape instead of a Gaussian. At 20 keV a Gaussian has 14% too few D-T neutrons more than 3 standard deviations above the mean and 18% too many as far below it; this shows in spectra and changes reaction rates by 0.2% or less. Using one temperature for the whole plasma matters more: Fe54 (n,2n) is then 22% too low at 20 keV. The yamc transport code uses the same physics (`fusion_neutron_utils`) for its tokamak and stellarator sources, so the codes can be compared with the same neutrons. To give the emission density and the energies yourself, use `openmc.TokamakSource` directly.
 
 ## Stellarator source
 
-[The stellarator notebook](../../tasks/task_04_make_sources/4_stellarator_source.ipynb) downloads the NCSX and W7-X equilibria from specific GitHub commits. Pass the downloaded paths to `openmc.StellaratorSource.from_vmec` and `openmc.StellaratorSource.from_desc`. Both readers convert lengths to cm. Pass one relative emission density per flux surface. The NCSX file has 16 surfaces evenly spaced in normalised toroidal flux, and `rho` is the square root of that flux.
+[The stellarator notebook](../../tasks/task_04_make_sources/4_stellarator_source.ipynb) downloads the NCSX and W7-X equilibria from specific GitHub commits. `shape_from_vmec` reads a VMEC or VMEC++ `wout` file and `shape_from_desc` a DESC HDF5 file, without needing either code. `rotating_ellipse` makes a simple shape from four numbers. `stellarator_source` has the arguments of `tokamak_source`, with `shape` for the plasma shape and `pedestal_rho` for the normalised radius of the pedestal. It needs OpenMC 0.16.1 or newer.
 
 ```python
 from urllib.request import urlretrieve
+
+from openmc_plasma_source import shape_from_vmec, stellarator_source
 
 vmec_file, _ = urlretrieve(
     "https://raw.githubusercontent.com/proximafusion/vmecpp/"
     "c5b2a806acab91fb6a2e4ddc6f09c0eeccd4663c/"
     "src/vmecpp/cpp/vmecpp/test_data/wout_li383_low_res_reference.nc"
 )
-rho_ncsx = np.sqrt(np.linspace(0, 1, 16))
-ncsx_emission = (1 - rho_ncsx**2)**2
-settings.source = openmc.StellaratorSource.from_vmec(
-    vmec_file,
-    emission_density=ncsx_emission,
-    energy=openmc.stats.muir(e0=14.08e6, m_rat=5.0, kt=20_000),
+result = stellarator_source(
+    shape=shape_from_vmec(vmec_file),
+    pedestal_rho=0.9,
+    mode="H",
+    fuel={"D": 0.5, "T": 0.5},
+    ion_density_centre=1.5e20,
+    ion_density_peaking_factor=1,
+    ion_density_pedestal=1e20,
+    ion_density_separatrix=2e19,
+    ion_temperature_centre=20e3,
+    ion_temperature_peaking_factor=1.5,
+    ion_temperature_beta=2,
+    ion_temperature_pedestal=4e3,
+    ion_temperature_separatrix=0.1e3,
 )
+settings.source = result.source
 ```
-
-OpenMC uses `desc-opt` to read the [W7-X HDF5 file](https://github.com/PlasmaControl/DESC/blob/1bbb4c1986feb82698bb2535cc09f2900cb3ccb5/desc/examples/W7-X_output.h5). For DESC, use `n_rho` points evenly spaced in `rho`.
 
 ## Inspecting / plotting sources
 
