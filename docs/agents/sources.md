@@ -105,7 +105,7 @@ print(result.plasma_volume, result.fusion_power)  # m3, MW
 
 The strength of the source is the number of neutrons per second. OpenMC multiplies its tallies by it, so they are rates instead of values per source neutron. Set `result.source.strength = 1` for those.
 
-The package supplies what `openmc.TokamakSource` has to be given: the emission at each radius from the density, temperature and fuel, the D-T, D-D and T-T neutrons with their share at each radius, and peaks with their lopsided shape instead of a Gaussian. To give the emission density and the energies yourself, use `openmc.TokamakSource` directly.
+The package supplies what `openmc.TokamakSource` has to be given: the emission at each radius from the density, temperature and fuel, the D-T, D-D and T-T neutrons with their share at each radius, and peaks with their lopsided shape instead of a Gaussian. At 20 keV a Gaussian has 14% too few D-T neutrons more than 3 standard deviations above the mean and 18% too many as far below it; this matters for spectra and high threshold reactions, hardly for TBR or heating. The yamc transport code uses the same physics (`fusion_neutron_utils`) for its tokamak and stellarator sources, so the codes can be compared with the same neutrons. To give the emission density and the energies yourself, use `openmc.TokamakSource` directly.
 
 ## Stellarator source
 
