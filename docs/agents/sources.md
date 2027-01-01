@@ -105,7 +105,7 @@ print(result.plasma_volume, result.fusion_power)  # m3, MW
 
 The strength of the source is the number of neutrons per second. OpenMC multiplies its tallies by it, so they are rates instead of values per source neutron. Set `result.source.strength = 1` for those.
 
-To give the emission density yourself, use `openmc.TokamakSource` directly.
+The package supplies what `openmc.TokamakSource` has to be given: the emission at each radius from the density, temperature and fuel, the D-T, D-D and T-T neutrons with their share at each radius, and peaks with their lopsided shape instead of a Gaussian. To give the emission density and the energies yourself, use `openmc.TokamakSource` directly.
 
 ## Stellarator source
 
